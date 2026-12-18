@@ -9,7 +9,7 @@
 | **Batch and trainer** | `[Batch Name, Trainer Name]` |
 | **Submission date** | `[DD Month YYYY]` |
 | **Developer Edition org** | `https://orgfarm-875e7217d3-dev-ed.develop.my.salesforce.com` |
-| **Git repository** | `[Your GitHub Repository URL]` |
+| **Git repository** | https://github.com/koradavarun23/Campus-hostel-salesforce |
 | **Demo video (unlisted)** | `[Your Unlisted YouTube / Google Drive Link]` |
 
 **Declaration:** This work is my own and all sources are listed in the Appendix. `[Your Full Name, Date]`
@@ -319,7 +319,7 @@ The primary goal of Campus Hostel CRM is to standardize Brightpath EdTech Soluti
 
 - **I.1 Solution design document:** [SOLUTION_DESIGN_DOCUMENT.md](SOLUTION_DESIGN_DOCUMENT.md) (contains ERD, Security Access Matrix, Automation Inventory, Flow vs. Apex Decisions, UML Class Diagram, MVC Mapping).
 - **I.2 Git repository, README & 2nd org Apex test run:**
-  - Repository + README: `[Insert GitHub Link]`
+  - Repository + README: https://github.com/koradavarun23/Campus-hostel-salesforce
   - Deployed to 2nd Developer Edition org using `scripts/deploy-to-org.ps1` and executed all 4 test classes (`AllocationStrategyTest`, `RoomAllotmentTriggerTest`, `HostelAsyncAndRestTest`, `HostelRoomControllerTest`).
   - `[Paste Figure I-2a: GitHub Repo & README | Figure I-2b: Passing Apex Test Run in 2nd Org]`
 - **I.3 Demo video (unlisted):** `[Insert Unlisted Link]` — *(see Appendix D & [DEMO_VIDEO_SCRIPT.md](DEMO_VIDEO_SCRIPT.md) for all 9 step timestamps)*.
