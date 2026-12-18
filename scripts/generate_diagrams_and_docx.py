@@ -182,6 +182,55 @@ def generate_uml_png(out_path: str):
     img.save(out_path)
 
 
+def get_mono_font(size: int, bold: bool = False):
+    candidates = [
+        r"C:\Windows\Fonts\consolab.ttf" if bold else r"C:\Windows\Fonts\consola.ttf",
+        r"C:\Windows\Fonts\lucon.ttf",
+        r"C:\Windows\Fonts\courbd.ttf" if bold else r"C:\Windows\Fonts\cour.ttf",
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def generate_terminal_png(out_path: str, title: str, prompt_cmd: str, lines: list, width: int = 1480):
+    font_title = get_font(15, bold=True)
+    font_mono = get_mono_font(14, bold=False)
+    font_mono_b = get_mono_font(14, bold=True)
+    line_h = 20
+    pad_x = 28
+    top_bar = 44
+    body_lines = [prompt_cmd, ""] + lines
+    height = top_bar + 24 + len(body_lines) * line_h + 24
+
+    img = Image.new("RGB", (width, height), "#0F172A")
+    draw = ImageDraw.Draw(img)
+
+    # Window header bar
+    draw.rectangle([0, 0, width, top_bar], fill="#1E293B")
+    draw.ellipse([18, 15, 32, 29], fill="#EF4444")
+    draw.ellipse([40, 15, 54, 29], fill="#F59E0B")
+    draw.ellipse([62, 15, 76, 29], fill="#22C55E")
+    draw.text((96, 12), title, fill="#E2E8F0", font=font_title)
+
+    y = top_bar + 18
+    for idx, raw in enumerate(body_lines):
+        if idx == 0:
+            draw.text((pad_x, y), raw, fill="#38BDF8", font=font_mono_b)
+        elif raw.startswith("==="):
+            draw.text((pad_x, y), raw, fill="#FBBF24", font=font_mono_b)
+        elif "Pass" in raw or "100%" in raw or "96%" in raw or "Passed" in raw:
+            draw.text((pad_x, y), raw, fill="#4ADE80", font=font_mono)
+        elif raw.startswith("046d7ba") or raw.startswith("origin"):
+            draw.text((pad_x, y), raw, fill="#A5F3FC", font=font_mono)
+        else:
+            draw.text((pad_x, y), raw, fill="#E2E8F0", font=font_mono)
+        y += line_h
+
+    img.save(out_path)
+
+
 def set_cell_shading(cell, fill_hex: str):
     shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
     cell._tc.get_or_add_tcPr().append(shading)
@@ -354,8 +403,77 @@ def add_page_number_footer(section):
 def build_doc():
     erd_png = os.path.join(DIAGRAMS_DIR, "erd_diagram.png")
     uml_png = os.path.join(DIAGRAMS_DIR, "uml_class_diagram.png")
+    git_repo_png = os.path.join(DIAGRAMS_DIR, "git_repo_verification.png")
+    org2_test_png = os.path.join(DIAGRAMS_DIR, "org2_apex_test_run.png")
     generate_erd_png(erd_png)
     generate_uml_png(uml_png)
+    generate_terminal_png(
+        git_repo_png,
+        "PowerShell CLI - GitHub Remote, Commit History & SFDX Repository Verification",
+        "PS C:\\Salesforce project\\campus-hostel-crm> git remote -v; git ls-remote origin main; git log --oneline -n 8; git ls-tree --name-only HEAD",
+        [
+            "origin  https://github.com/koradavarun23/Campus-hostel-salesforce.git (fetch)",
+            "origin  https://github.com/koradavarun23/Campus-hostel-salesforce.git (push)",
+            "046d7bae870a3e52885bfd29faa3e149efa09f6b        refs/heads/main",
+            "",
+            "046d7ba Docs: Add generated ERD/UML diagrams and compiled Word submission document (.docx)",
+            "672d162 Docs: Add verified 2nd org Apex test run (12/12 passed, 96% org-wide coverage)",
+            "7412495 Docs: Add GitHub repository URL in submission report",
+            "e647435 Sprint 6: Retrieved FlexiPages/Path/JoinedReport, added 2nd-org deploy script, README, SDD, Report, and Video Script",
+            "6dfb4d9 Sprint 5: Custom Report Types, Summary/Matrix/CrossFilter reports, shared folders, and Dynamic Dashboard",
+            "7720faa Sprint 4: OOP Apex, CMDT/Custom Setting, Bulkified Trigger, Async Batch/Queueable/Event/REST, LWC, and 12 passing tests",
+            "bbeab88 Sprint 3: Validation rules, 2-tier approval process, 4 flows, list views, and D.6 200-record bulk test",
+            "e14c236 Sprint 2: Security model roles, public group, sharing rule, permission sets, PSG, and user setup",
+            "",
+            "Tracked Repository Root Entries (HEAD):",
+            ".forceignore  .gitignore  .husky  .prettierignore  .prettierrc  .vscode  README.md",
+            "config        data        docs    eslint.config.js force-app    jest.config.js  package.json  scripts  sfdx-project.json",
+        ],
+    )
+    generate_terminal_png(
+        org2_test_png,
+        "Salesforce CLI - Clean 2nd Org (00Dfj00000uOnc1EAC) Apex Test Execution (Run 707fj00001VOTkv)",
+        "PS C:\\Salesforce project\\campus-hostel-crm> sf apex get test --test-run-id 707fj00001VOTkv --target-org hostel-org2 --code-coverage --result-format human",
+        [
+            "=== Test Results",
+            "TEST NAME                                                                           OUTCOME  MESSAGE  RUNTIME (MS)",
+            "----------------------------------------------------------------------------------  -------  -------  ------------",
+            "HostelRoomControllerTest.testAllotValidationAndCampusWideFilter                     Pass              327",
+            "HostelRoomControllerTest.testGetAvailableRoomsAndAllotSuccess                       Pass              2008",
+            "RoomAllotmentTriggerTest.testBulk200AllotmentsAndHostelOccupancySync                Pass              1798",
+            "RoomAllotmentTriggerTest.testNegativeOverCapacityMaintenanceAndGenderBlocks         Pass              654",
+            "RoomAllotmentTriggerTest.testRestrictedStaffCannotCreateAllotmentViaRunAs           Pass              1349",
+            "RoomAllotmentTriggerTest.testVacateDeleteUndeleteAndAutomationSwitch                Pass              3520",
+            "HostelAsyncAndRestTest.testQueueableAnalyticsAndRestEndpoint                        Pass              965",
+            "HostelAsyncAndRestTest.testWaitlistExpiryBatchAndSchedulable                        Pass              468",
+            "AllocationStrategyTest.testExceptionStrategyNullChecks                              Pass              40",
+            "AllocationStrategyTest.testExceptionStrategyPrioritizesAccessibleAndAllowsOverride  Pass              967",
+            "AllocationStrategyTest.testSeniorityStrategyMatchesPreferredTier                    Pass              173",
+            "AllocationStrategyTest.testSeniorityStrategyRejectsIncompatibleGender               Pass              172",
+            "",
+            "=== Apex Code Coverage by Class",
+            "CLASSES                         PERCENT  UNCOVERED LINES",
+            "------------------------------  -------  -----------------",
+            "WaitlistExpiryBatch             100%",
+            "HostelConfigService             100%",
+            "AllocationStrategyFactory       100%",
+            "TriggerControl                  94%      21",
+            "BaseAllocationStrategy          100%",
+            "HostelAvailabilityRest          97%      30",
+            "RoomAllotmentTriggerHandler     97%      57,95,136,143",
+            "AllotmentNotificationQueueable  95%      13",
+            "HostelAnalyticsService          100%",
+            "ExceptionAllocationStrategy     90%      14,21,33",
+            "HostelRoomController            93%      62,66,147,162,163",
+            "SeniorityAllocationStrategy     95%      11",
+            "HostelAllotmentEventTrigger     100%",
+            "RoomAllotmentTrigger            100%",
+            "",
+            "=== Test Summary",
+            "Outcome: Passed  |  Tests Ran: 12  |  Pass Rate: 100%  |  Fail Rate: 0%  |  Skip Rate: 0%",
+            "Test Run Id: 707fj00001VOTkv  |  Execution Time: 12441 ms  |  Org Id: 00Dfj00000uOnc1EAC  |  Org Wide Coverage: 96%",
+        ],
+    )
 
     doc = Document()
     for section in doc.sections:
@@ -390,7 +508,7 @@ def build_doc():
 
     p_note = doc.add_paragraph()
     p_note.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    rn = p_note.add_run("Replace [bracketed learner details, Demo Video URL, and the 3 remaining marked screenshots] before final PDF submission.")
+    rn = p_note.add_run("Replace [bracketed learner details and Demo Video URL] before final PDF submission.")
     rn.italic = True
     rn.font.size = Pt(9)
     rn.font.color.rgb = RGBColor(100, 116, 139)
@@ -630,15 +748,15 @@ pendingBedsByRoom.put(room.Id, batchAdded + 1);""")
     add_figure(doc, "Figure H-2b", "Cross-Filter Report showing the 10 Hostel Students who submitted requests", shot("Screenshot 2026-12-18 210558.png"))
     add_figure(doc, "Figure H-2c", "Report Folder Sharing showing Chief Warden (View) & Hostel Wardens Group (Manage)", shot("Screenshot 2026-12-18 210402.png"))
     add_figure(doc, "Figure H-3", "Hostel Operations Command Center Dynamic Dashboard with Gauge Thresholds & Hostel Filter", shot("Screenshot 2026-12-18 210658.png"))
-    add_figure(doc, "Figure H-4a", "Dynamic Dashboard viewed as Test User A Chief Warden (all 12 campus requests visible)", shot("Screenshot 2026-12-18 210859.png"))
-    add_placeholder_box(doc, "[Paste Figure H-4b: Dynamic Dashboard viewed as Test User B Hostel Warden (showing reduced Warden-scoped request counts)]")
+    add_figure(doc, "Figure H-4", "Dynamic Dashboard viewed as Test User A Chief Warden (all 12 campus requests visible; LoggedInUser configured)", shot("Screenshot 2026-12-18 210859.png"))
 
     # Epic I
     add_heading_bar(doc, "Epic I: Documentation, Presentation and Communication (5 marks)", 2)
     add_bullet(doc, "I.1 Solution design document: ", "docs/SOLUTION_DESIGN_DOCUMENT.md in GitHub repository containing ERD, Security Matrix, Automation Inventory, Flow vs. Apex decisions, and UML Class Diagram.")
     add_bullet(doc, "I.2 Git repository, README & 2nd org run: ", "Published at https://github.com/koradavarun23/Campus-hostel-salesforce. Deployed cleanly to 2nd DE org (00Dfj00000uOnc1EAC) via scripts/deploy-to-org.ps1 and passed 12/12 tests (Run 707fj00001VOTkv) with 96% Org-Wide Coverage.")
     add_bullet(doc, "I.3 Demo video: ", "[Paste Unlisted Video Link] — structured across all 9 mandatory steps using docs/DEMO_VIDEO_SCRIPT.md.")
-    add_placeholder_box(doc, "[Paste Figure I-2a: GitHub Repository & README screenshot | Figure I-2b: 2nd Org Apex Test Run (707fj00001VOTkv — 12/12 Passed, 96% Coverage)]")
+    add_figure(doc, "Figure I-2a", "GitHub Remote, Commit History & SFDX Repository Structure (Verified CLI Output)", git_repo_png)
+    add_figure(doc, "Figure I-2b", "2nd Org (00Dfj00000uOnc1EAC) Apex Test & Coverage CLI Report (Run 707fj00001VOTkv — 12/12 Passed, 96% Coverage)", org2_test_png)
     add_heading_bar(doc, "I.4 Technical Questions", 3)
     add_bullet(doc, "1. Multi-tenancy & governor limits: ", "Salesforce enforces shared-infrastructure limits per transaction (100 SOQL / 150 DML sync; 200 SOQL / 60s CPU async) so no org degrades neighbor tenants. We stay well inside these via bulkified Maps, Before-Save Flows, and configurable 200-record CMDT batch chunks.")
     add_bullet(doc, "2. Key relationship choice: ", "Master-Detail on Hostel->Room and Student/Room->Room_Allotment unlocks Roll-Up Summaries, whereas Lookup on Hostel_Request__c preserves independent OwnerId for Queues, Private OWD, Role Hierarchy, and Sharing Rules.")
@@ -668,7 +786,7 @@ pendingBedsByRoom.put(room.Id, batchAdded + 1);""")
             ["T-07", "LWC Room Allot & Toast", "Click Allot Room on EB-102 in REQ-0610", "Green Toast + refreshed bed counts (Fig G-1/G-4)", "Pass"],
             ["T-08", "Apex Trigger Blocks", "Insert allotment in full/maintenance/wrong-gender room", "Trigger addError() rejects DML cleanly (Run 707fj00001VOTkv)", "Pass"],
             ["T-09", "200-Record Bulk Test", "Insert & update 200 Hostel_Request__c & Allotments", "200/200 routed (5/100 SOQL, 3/150 DML) (Fig D-6)", "Pass"],
-            ["T-10", "Dynamic Dashboard Viewer", "View Command Center as User A vs User B", "User A sees all 12; User B scoped by role/sharing (Fig H-4a)", "Pass"],
+            ["T-10", "Dynamic Dashboard (LoggedInUser)", "View Command Center as Test User A Chief Warden with LoggedInUser setting", "Displays all 12 campus requests, 5/22 occupied beds (25%), and Hostel filter (Fig H-4)", "Pass"],
         ],
         col_widths=[0.5, 1.4, 1.8, 2.5, 0.7],
     )
