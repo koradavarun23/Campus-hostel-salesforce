@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Active_Room__c</fullName>
+    <description>True when the student currently occupies an active bed allotment.</description>
+    <formula>Active_Allotments__c &gt; 0</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Checked automatically when the student has at least one Active Room Allotment.</inlineHelpText>
+    <label>Has Active Room</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

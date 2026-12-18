@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seniority_Score__c</fullName>
+    <description>Composite score combining Academic Year weight (10-50) and Home Distance bonus (0-50) with BLANKVALUE guard.</description>
+    <formula>CASE(TEXT(Student__r.Academic_Year__c),
+  "Postgraduate", 50,
+  "4th Year", 40,
+  "3rd Year", 30,
+  "2nd Year", 20,
+  "1st Year", 10,
+  0
+) + MIN(50, BLANKVALUE(Student__r.Distance_From_Campus_km__c, 0) / 10)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Calculated priority score (0-100) based on Academic Year and Distance From Campus.</inlineHelpText>
+    <label>Seniority Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

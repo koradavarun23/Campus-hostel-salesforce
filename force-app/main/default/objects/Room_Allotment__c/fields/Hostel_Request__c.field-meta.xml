@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hostel_Request__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Source Hostel Request that resulted in this Room Allotment.</description>
+    <inlineHelpText>Approved hostel request linked to this allotment.</inlineHelpText>
+    <label>Hostel Request</label>
+    <referenceTo>Hostel_Request__c</referenceTo>
+    <relationshipLabel>Room Allotments</relationshipLabel>
+    <relationshipName>Room_Allotments</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

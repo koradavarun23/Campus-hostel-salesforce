@@ -1,0 +1,11 @@
+Name,Room_Code__c,Hostel__c,Floor__c,Capacity__c,Room_Tier__c,Maintenance_Status__c
+NH-101,NH-101,H-NORTH-01,1,2,Standard,Operational
+NH-102,NH-102,H-NORTH-01,1,2,AC,Operational
+NH-103,NH-103,H-NORTH-01,1,1,Accessible,Operational
+NH-201,NH-201,H-NORTH-01,2,3,Standard,Under Maintenance
+EB-101,EB-101,H-EAST-02,1,2,Standard,Operational
+EB-102,EB-102,H-EAST-02,1,2,AC,Operational
+EB-103,EB-103,H-EAST-02,1,1,Accessible,Operational
+PG-301,PG-301,H-PG-03,3,1,AC,Operational
+PG-302,PG-302,H-PG-03,3,2,Standard,Operational
+SM-101,SM-101,H-SOUTH-04,1,3,Standard,Operational

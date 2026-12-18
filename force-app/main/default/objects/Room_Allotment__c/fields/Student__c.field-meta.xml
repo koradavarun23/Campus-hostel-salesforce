@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Student__c</fullName>
+    <description>Master-Detail #1 of the junction object linking to the allotted Student.</description>
+    <inlineHelpText>Student assigned to the bed.</inlineHelpText>
+    <label>Student</label>
+    <referenceTo>Hostel_Student__c</referenceTo>
+    <relationshipLabel>Room Allotments</relationshipLabel>
+    <relationshipName>Room_Allotments</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

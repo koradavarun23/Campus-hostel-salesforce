@@ -1,0 +1,13 @@
+Name,Roll_Number__c,Email__c,Gender__c,Academic_Year__c,Department__c,Distance_From_Campus_km__c,Guardian_Phone__c
+Aarav Sharma,BP2026-001,aarav.sharma@student.brightpath.edu,Male,4th Year,Computer Science,450,9876543210
+Diya Nair,BP2026-002,diya.nair@student.brightpath.edu,Female,Postgraduate,Biotechnology,620,9876543211
+Rohan Verma,BP2026-003,rohan.verma@student.brightpath.edu,Male,1st Year,Mechanical,35,9876543212
+Ananya Iyer,BP2026-004,ananya.iyer@student.brightpath.edu,Female,3rd Year,Electronics,310,9876543213
+Kabir Mehta,BP2026-005,kabir.mehta@student.brightpath.edu,Male,2nd Year,Civil,180,9876543214
+Sneha Kulkarni,BP2026-006,sneha.kulkarni@student.brightpath.edu,Female,4th Year,Computer Science,520,9876543215
+Vikram Rao,BP2026-007,vikram.rao@student.brightpath.edu,Male,Postgraduate,Business Administration,480,9876543216
+Meera Joshi,BP2026-008,meera.joshi@student.brightpath.edu,Female,2nd Year,Electronics,95,9876543217
+Siddharth Das,BP2026-009,siddharth.das@student.brightpath.edu,Male,3rd Year,Mechanical,275,9876543218
+Priya Menon,BP2026-010,priya.menon@student.brightpath.edu,Female,1st Year,Biotechnology,410,9876543219
+Arjun Patel,BP2026-011,arjun.patel@student.brightpath.edu,Male,4th Year,Civil,220,9876543220
+Kavya Reddy,BP2026-012,kavya.reddy@student.brightpath.edu,Female,Postgraduate,Computer Science,540,9876543221

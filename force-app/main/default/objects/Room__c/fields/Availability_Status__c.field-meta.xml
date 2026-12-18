@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Availability_Status__c</fullName>
+    <description>Derived live status showing Maintenance, Available, or Full.</description>
+    <formula>IF(ISPICKVAL(Maintenance_Status__c, "Under Maintenance"), "Maintenance", IF(Available_Beds__c &gt; 0, "Available", "Full"))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Displays Available when Operational and beds remain, otherwise Full or Maintenance.</inlineHelpText>
+    <label>Availability Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

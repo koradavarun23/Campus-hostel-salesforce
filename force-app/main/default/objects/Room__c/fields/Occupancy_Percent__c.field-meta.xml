@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Occupancy_Percent__c</fullName>
+    <description>Room occupancy percentage guarding against zero capacity.</description>
+    <formula>IF(Capacity__c &lt;= 0, 0, Occupied_Beds__c / Capacity__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Occupied Beds divided by Capacity; safely returns 0% when Capacity is 0.</inlineHelpText>
+    <label>Occupancy %</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

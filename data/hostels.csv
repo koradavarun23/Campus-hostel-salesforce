@@ -1,0 +1,5 @@
+Name,Hostel_Code__c,Hostel_Type__c,Location__c,Warden_Email__c
+North Horizon Hostel,H-NORTH-01,Boys,North Campus Block A,warden.north@brightpathedtech.edu
+East Blossom Hostel,H-EAST-02,Girls,East Campus Wing B,warden.east@brightpathedtech.edu
+Scholars PG Residence,H-PG-03,Co-Ed,Central Academic Quad,warden.pg@brightpathedtech.edu
+South Maple Hostel,H-SOUTH-04,Boys,South Campus Block C,warden.south@brightpathedtech.edu

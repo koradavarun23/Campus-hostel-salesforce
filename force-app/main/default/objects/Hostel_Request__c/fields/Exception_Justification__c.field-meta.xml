@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exception_Justification__c</fullName>
+    <description>Detailed audit justification for Senior Administrator exception review (FLS hidden from Front Desk Staff).</description>
+    <inlineHelpText>Document why this request merits an exception (minimum 20 characters required when Is Exception Request is checked).</inlineHelpText>
+    <label>Exception Justification</label>
+    <length>2000</length>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

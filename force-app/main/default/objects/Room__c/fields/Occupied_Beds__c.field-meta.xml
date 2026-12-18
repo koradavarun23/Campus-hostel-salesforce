@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Occupied_Beds__c</fullName>
+    <description>Roll-up summary counting Active Room Allotments in this Room.</description>
+    <inlineHelpText>Automatically counts Active allotments in this room.</inlineHelpText>
+    <label>Occupied Beds</label>
+    <summaryFilterItems>
+        <field>Room_Allotment__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Room_Allotment__c.Room__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

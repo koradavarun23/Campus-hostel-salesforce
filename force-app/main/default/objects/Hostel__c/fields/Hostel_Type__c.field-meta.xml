@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hostel_Type__c</fullName>
+    <description>Resident category permitted in this hostel.</description>
+    <inlineHelpText>Select whether the hostel accommodates Boys, Girls, or Co-Ed residents.</inlineHelpText>
+    <label>Hostel Type</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Boys</fullName>
+                <default>false</default>
+                <label>Boys</label>
+            </value>
+            <value>
+                <fullName>Girls</fullName>
+                <default>false</default>
+                <label>Girls</label>
+            </value>
+            <value>
+                <fullName>Co-Ed</fullName>
+                <default>false</default>
+                <label>Co-Ed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

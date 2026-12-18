@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Capacity__c</fullName>
+    <description>Roll-up summary summing bed capacity across all rooms in this hostel.</description>
+    <inlineHelpText>Sum of bed capacity across all child Room records.</inlineHelpText>
+    <label>Total Capacity</label>
+    <summarizedField>Room__c.Capacity__c</summarizedField>
+    <summaryForeignKey>Room__c.Hostel__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

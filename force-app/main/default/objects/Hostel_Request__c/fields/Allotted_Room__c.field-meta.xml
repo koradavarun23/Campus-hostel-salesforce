@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allotted_Room__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Room assigned to this request; filtered to Operational rooms inside the Preferred Hostel.</description>
+    <inlineHelpText>Select an Operational room inside the Preferred Hostel.</inlineHelpText>
+    <label>Allotted Room</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Selected room must belong to the Preferred Hostel and have Maintenance Status = Operational.</errorMessage>
+        <filterItems>
+            <field>Room__c.Hostel__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Preferred_Hostel__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Room__c.Maintenance_Status__c</field>
+            <operation>equals</operation>
+            <value>Operational</value>
+        </filterItems>
+        <infoMessage>Showing Operational rooms in the student's Preferred Hostel.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Room__c</referenceTo>
+    <relationshipLabel>Hostel Requests</relationshipLabel>
+    <relationshipName>Hostel_Requests</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

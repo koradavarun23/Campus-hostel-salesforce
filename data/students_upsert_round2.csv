@@ -1,0 +1,6 @@
+Name,Roll_Number__c,Email__c,Gender__c,Academic_Year__c,Department__c,Distance_From_Campus_km__c,Guardian_Phone__c
+Aarav Sharma,BP2026-001,aarav.sharma@student.brightpath.edu,Male,4th Year,Computer Science,465,9876543210
+Diya Nair,BP2026-002,diya.nair@student.brightpath.edu,Female,Postgraduate,Biotechnology,620,9876543211
+Rohan Verma,BP2026-003,rohan.verma@student.brightpath.edu,Male,1st Year,Electronics,40,9876543212
+Ishaan Kapoor,BP2026-013,ishaan.kapoor@student.brightpath.edu,Male,3rd Year,Computer Science,390,9876543222
+Tara Bose,BP2026-014,tara.bose@student.brightpath.edu,Female,4th Year,Business Administration,340,9876543223
