@@ -26,7 +26,7 @@ A full-stack **Salesforce Lightning CRM** application built for **Brightpath EdT
 
 - **Test Suite:** `AllocationStrategyTest`, `RoomAllotmentTriggerTest`, `HostelAsyncAndRestTest`, `HostelRoomControllerTest`
 - **Pass Rate:** `12/12` (`100%`) including `200`-record bulk trigger tests and `System.runAs` restricted-user FLS tests.
-- **Per-Class Code Coverage:** `90% – 100%` across every Apex class and trigger (`>= 75%` per class and `>= 85%` overall project threshold met).
+- **Overall & Per-Class Code Coverage (Clean 2nd Org Run `707fj00001VOTkv`):** **`96%` Org-Wide Coverage** and **`90% – 100%`** across every Apex class and trigger (`>= 75%` per class and `>= 85%` overall project threshold met).
 - **Declarative 200-Record Bulk Test:** `200/200` `Hostel_Request__c` records routed cleanly (`SOQL: 5/100`, `DML: 3/150`).
 
 ---

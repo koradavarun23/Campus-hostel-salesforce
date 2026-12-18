@@ -245,7 +245,7 @@ The primary goal of Campus Hostel CRM is to standardize Brightpath EdTech Soluti
 **User stories covered:** `US-33` to `US-36` (Test Automation, Coverage Verification, Log Diagnostics, Root-Cause Analysis).
 
 - **F.1 Test data factory and test classes:** `TestDataFactory` builds isolated Hostels, Rooms, Students (with unique random salts to avoid Duplicate Rule collisions), Requests, and Platform Test Users. Four test classes (`AllocationStrategyTest`, `RoomAllotmentTriggerTest`, `HostelAsyncAndRestTest`, `HostelRoomControllerTest`) cover positive paths, negative `.addError()` / `AuraHandledException` checks, **200-record bulk allotment**, and **`System.runAs(staffUser)`** FLS/CRUD enforcement.
-- **F.2 Test results and code coverage (Run ID `707bm00001gN2bW`):** `12/12` tests passed (`100%` pass rate). Class coverage: `WaitlistExpiryBatch` (`100%`), `HostelConfigService` (`100%`), `HostelAnalyticsService` (`100%`), `AllocationStrategyFactory` (`100%`), `BaseAllocationStrategy` (`100%`), `HostelAllotmentEventTrigger` (`100%`), `RoomAllotmentTrigger` (`100%`), `HostelAvailabilityRest` (`97%`), `RoomAllotmentTriggerHandler` (`97%`), `SeniorityAllocationStrategy` (`95%`), `AllotmentNotificationQueueable` (`95%`), `TriggerControl` (`94%`), `HostelRoomController` (`93%`), `ExceptionAllocationStrategy` (`90%`). *(Primary org-wide shows 82% due to 15 unrelated pre-existing practice classes; clean 2nd org run in Milestone `I.2` reflects 100% project-only classes >= 85%.)*
+- **F.2 Test results and code coverage (Primary Run ID `707bm00001gN2bW` / 2nd Org Run ID `707fj00001VOTkv`):** `12/12` tests passed (`100%` pass rate). Class coverage: `WaitlistExpiryBatch` (`100%`), `HostelConfigService` (`100%`), `HostelAnalyticsService` (`100%`), `AllocationStrategyFactory` (`100%`), `BaseAllocationStrategy` (`100%`), `HostelAllotmentEventTrigger` (`100%`), `RoomAllotmentTrigger` (`100%`), `HostelAvailabilityRest` (`97%`), `RoomAllotmentTriggerHandler` (`97%`), `SeniorityAllocationStrategy` (`95%`), `AllotmentNotificationQueueable` (`95%`), `TriggerControl` (`94%`), `HostelRoomController` (`93%`), `ExceptionAllocationStrategy` (`90%`). **Clean 2nd Org (`00Dfj00000uOnc1EAC`) Overall Coverage: `96%`** (lowest class: `90%`; primary org-wide shows `82%` only due to 15 unrelated pre-existing practice classes).
   - `[Paste Figure F-2: Developer Console Test Execution (12/12 Passed) & Code Coverage panel]`
 - **F.3 Debug logs and flow debug:** Configured Trace Flag (`SFDC_DevConsole`), inspected execution timeline in Developer Console **Analysis Perspective (Log Inspector)**, and verified `Quick_Hostel_Request_Wizard` via Flow Builder **Debug**.
   - `[Paste Figure F-3a: Debug Log Trace Flag & Log Inspector | Figure F-3b: Flow Debug run]`
@@ -320,7 +320,7 @@ The primary goal of Campus Hostel CRM is to standardize Brightpath EdTech Soluti
 - **I.1 Solution design document:** [SOLUTION_DESIGN_DOCUMENT.md](SOLUTION_DESIGN_DOCUMENT.md) (contains ERD, Security Access Matrix, Automation Inventory, Flow vs. Apex Decisions, UML Class Diagram, MVC Mapping).
 - **I.2 Git repository, README & 2nd org Apex test run:**
   - Repository + README: https://github.com/koradavarun23/Campus-hostel-salesforce
-  - Deployed to 2nd Developer Edition org using `scripts/deploy-to-org.ps1` and executed all 4 test classes (`AllocationStrategyTest`, `RoomAllotmentTriggerTest`, `HostelAsyncAndRestTest`, `HostelRoomControllerTest`).
+  - Deployed to 2nd Developer Edition org (`00Dfj00000uOnc1EAC`, `potupureddyjashmine.23.cse.d631f1a10c3c@agentforce.com`) using `scripts/deploy-to-org.ps1` (`150/150` components + Lookup Filter) and executed `RunLocalTests` (`Test Run Id: 707fj00001VOTkv`: **`12/12` passed, `96%` Org-Wide Coverage, lowest class `90%`**).
   - `[Paste Figure I-2a: GitHub Repo & README | Figure I-2b: Passing Apex Test Run in 2nd Org]`
 - **I.3 Demo video (unlisted):** `[Insert Unlisted Link]` — *(see Appendix D & [DEMO_VIDEO_SCRIPT.md](DEMO_VIDEO_SCRIPT.md) for all 9 step timestamps)*.
 - **I.4 Technical questions (concise 2–3 line answers):**
@@ -353,7 +353,7 @@ The primary goal of Campus Hostel CRM is to standardize Brightpath EdTech Soluti
 
 **Apex tests and UAT:**
 - **Primary Org Coverage:** `12/12` project tests passing (`100%`), class coverage `90%–100%` (lowest project class `ExceptionAllocationStrategy`: `90%`; org-wide `82%` including 15 unrelated pre-existing org classes).
-- **Second Org Coverage (`I.2`):** `[Overall %, Lowest Class % — paste 2nd Org Test Execution & Coverage screenshot]`
+- **Second Org Coverage (`I.2`):** **`96%` overall coverage**, lowest class **`90%`** (`ExceptionAllocationStrategy`), `12/12` passed (`Test Run Id: 707fj00001VOTkv`, Org ID `00Dfj00000uOnc1EAC`) — `[paste 2nd Org Test Execution & Coverage screenshot]`
 - **200-Record Bulk Test:** `200/200` passed in both declarative (`5/100` SOQL) and Apex trigger bulk suites.
 - **10 End-to-End UAT Cases:** Mapped to Video Timestamps (`UAT-01`..`UAT-10` — see [DEMO_VIDEO_SCRIPT.md](DEMO_VIDEO_SCRIPT.md)).
 
