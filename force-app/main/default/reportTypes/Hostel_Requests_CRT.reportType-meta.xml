@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Hostel_Request__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Custom report type for Hostel Requests with Student and Preferred Hostel details.</description>
+    <label>Hostel Requests (CRT)</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Preferred_Hostel__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Student__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Seniority_Score__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Priority_Band__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Is_Exception_Request__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Exception_Category__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Application_Date__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Preferred_Room_Tier__c</field>
+            <table>Hostel_Request__c</table>
+        </columns>
+        <masterLabel>Hostel Requests</masterLabel>
+    </sections>
+</ReportType>

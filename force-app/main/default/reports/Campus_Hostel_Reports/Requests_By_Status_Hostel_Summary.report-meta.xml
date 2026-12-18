@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula>Hostel_Request__c.Is_Exception_Request__c:SUM / RowCount</calculatedFormula>
+        <datatype>percent</datatype>
+        <description>Percentage of requests flagged as Seniority or Special Exceptions.</description>
+        <developerName>FORMULA1</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Exception Rate %</masterLabel>
+        <scale>1</scale>
+    </aggregates>
+    <buckets>
+        <bucketType>number</bucketType>
+        <developerName>BucketField_SeniorityTier</developerName>
+        <masterLabel>Seniority Priority Tier</masterLabel>
+        <nullTreatment>z</nullTreatment>
+        <sourceColumnName>Hostel_Request__c$Seniority_Score__c</sourceColumnName>
+        <useOther>false</useOther>
+        <values>
+            <sourceValues>
+                <to>40</to>
+            </sourceValues>
+            <value>Standard (&lt;40)</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>40</from>
+                <to>70</to>
+            </sourceValues>
+            <value>Medium (40-70)</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>70</from>
+            </sourceValues>
+            <value>High (&gt;=70)</value>
+        </values>
+    </buckets>
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries>
+            <axisBinding>y</axisBinding>
+            <column>RowCount</column>
+        </chartSummaries>
+        <chartType>Donut</chartType>
+        <enableHoverLabels>false</enableHoverLabels>
+        <expandOthers>false</expandOthers>
+        <groupingColumn>Hostel_Request__c$Status__c</groupingColumn>
+        <legendPosition>Right</legendPosition>
+        <location>CHART_BOTTOM</location>
+        <showAxisLabels>true</showAxisLabels>
+        <showPercentage>true</showPercentage>
+        <showTotal>true</showTotal>
+        <showValues>true</showValues>
+        <size>Medium</size>
+        <summaryAxisRange>Auto</summaryAxisRange>
+        <textColor>#000000</textColor>
+        <textSize>12</textSize>
+        <title>Hostel Requests by Status</title>
+        <titleColor>#000000</titleColor>
+        <titleSize>18</titleSize>
+    </chart>
+    <columns>
+        <field>Hostel_Request__c$Name</field>
+    </columns>
+    <columns>
+        <field>Hostel_Request__c$Student__c</field>
+    </columns>
+    <columns>
+        <field>Hostel_Request__c$Priority_Band__c</field>
+    </columns>
+    <columns>
+        <field>BucketField_SeniorityTier</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Average</aggregateTypes>
+        <field>Hostel_Request__c$Seniority_Score__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Hostel_Request__c$Is_Exception_Request__c</field>
+    </columns>
+    <columns>
+        <field>Hostel_Request__c$Application_Date__c</field>
+    </columns>
+    <description>Summary report analyzing hostel requests by Status and Preferred Hostel with Seniority Buckets and Exception Rate formula.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Hostel_Request__c$Status__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Hostel_Request__c$Preferred_Hostel__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Requests by Status &amp; Hostel (Summary)</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Hostel_Requests_CRT__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Hostel_Request__c$Application_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

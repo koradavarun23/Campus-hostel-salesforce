@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Hostel_Student__c$Name</field>
+    </columns>
+    <columns>
+        <field>Hostel_Student__c$Roll_Number__c</field>
+    </columns>
+    <columns>
+        <field>Hostel_Student__c$Department__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Hostel_Student__c$Active_Allotments__c</field>
+    </columns>
+    <crossFilters>
+        <operation>with</operation>
+        <primaryTableColumn>Hostel_Student__c$Id</primaryTableColumn>
+        <relatedTable>Hostel_Request__c</relatedTable>
+        <relatedTableJoinColumn>Student__c</relatedTableJoinColumn>
+    </crossFilters>
+    <description>Cross-filter report identifying Hostel Students who have submitted at least one Hostel Request.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Hostel_Student__c$Academic_Year__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Students With Requests (Cross Filter)</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Students_Hostel_Requests_CRT__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+</Report>
