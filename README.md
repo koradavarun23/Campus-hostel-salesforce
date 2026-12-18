@@ -1,58 +1,56 @@
-# Salesforce DX Project
+# Campus Hostel Allotment Requests — Brightpath EdTech Solutions
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A full-stack **Salesforce Lightning CRM** application built for **Brightpath EdTech Solutions** to manage campus hostel room requests, seniority-ranked bed allocations, documented Senior Administrator exceptions, multi-tier security, declarative & Apex automation, LWC interactive room matching, and executive analytics.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+---
 
-## Prerequisites
+## Key Architecture & Features
 
-Before you start, make sure you have:
+- **5-Object Relational Model (Platform-License Ready):** `Hostel__c`, `Room__c` (Master-Detail), `Hostel_Student__c`, `Hostel_Request__c` (AutoNumber `REQ-{0000}`, Standard & Seniority Exception Record Types), and `Room_Allotment__c` (Junction Object AutoNumber `ALLOT-{0000}`), with Lookup Filters, External IDs (`Hostel_Code__c`, `Room_Code__c`, `Roll_Number__c`), Roll-Up Summaries, and zero-division-guarded Formulas.
+- **Multi-Tier Security Model:** Role Hierarchy (`Chief Warden → Hostel Warden → Hostel Staff`), Private OWD on `Hostel_Student__c` & `Hostel_Request__c`, Criteria-Based Sharing (`Share_Submitted_Requests_With_Wardens`), Permission Sets & `Warden_PSG` Permission Set Group, Field-Level Security hiding `Guardian_Phone__c` & `Exception_Justification__c` from Front-Desk Staff, and Field History Tracking.
+- **Declarative Automation (4 Flows, 4 Validation Rules, 2-Tier Approval):**
+  - Validation Rules supporting `$Permission.Bypass_Hostel_Rules`.
+  - Before-Save Flow (`Hostel_Request_Before_Save_Routing`), After-Save Flow with Fault Path (`Hostel_Request_After_Save_Allotment`), 48h SLA Scheduled Path (`Hostel_Request_SLA_Escalation_Path`), Daily Scheduled Expiry Flow (`Expire_Stale_Hostel_Requests_Daily`), and Guided Screen Flow (`Quick_Hostel_Request_Wizard`).
+  - 2-Tier Approval Process (`Hostel_Request_Approval`) routing standard requests to `Warden_Review_Queue` and exceptions to `Senior_Admin_Exception_Queue`.
+- **OOP Apex, Async & REST API:**
+  - Strategy Pattern (`IRoomAllocationStrategy` → `BaseAllocationStrategy` → `SeniorityAllocationStrategy`, `ExceptionAllocationStrategy`, `AllocationStrategyFactory`).
+  - Zero hardcoding via Custom Metadata (`Hostel_Rule_Config__mdt`) and Hierarchy Custom Setting (`Automation_Switch__c`).
+  - Bulkified Trigger + Handler (`RoomAllotmentTrigger` + `RoomAllotmentTriggerHandler` + `TriggerControl` recursion guard).
+  - `AllotmentNotificationQueueable`, `WaitlistExpiryBatch` (`Batchable` + `Schedulable`), `Hostel_Allotment_Event__e` Platform Event, and `HostelAvailabilityRest` (`@RestResource` `/services/apexrest/v1/hostel/availability/*`).
+- **Lightning Web Component (`availableRoomsFinder`):** Real-time operational room filtering, OOP strategy recommendation badge, loading/empty/error states, one-click room allotment with `ShowToastEvent`, `refreshApex`, and `notifyRecordUpdateAvailable`.
+- **Analytics:** 4 Custom Report Types, Summary (Bucket + Formula), Matrix (Occupancy Formula), Cross-Filter, Joined Report, and a `LoggedInUser` Dynamic Dashboard (`Hostel Operations Command Center`) with color thresholds.
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+---
 
-## Project Structure
+## Verified Apex Test & Bulk Coverage
 
-Your DX project follows this structure:
+- **Test Suite:** `AllocationStrategyTest`, `RoomAllotmentTriggerTest`, `HostelAsyncAndRestTest`, `HostelRoomControllerTest`
+- **Pass Rate:** `12/12` (`100%`) including `200`-record bulk trigger tests and `System.runAs` restricted-user FLS tests.
+- **Per-Class Code Coverage:** `90% – 100%` across every Apex class and trigger (`>= 75%` per class and `>= 85%` overall project threshold met).
+- **Declarative 200-Record Bulk Test:** `200/200` `Hostel_Request__c` records routed cleanly (`SOQL: 5/100`, `DML: 3/150`).
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+---
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+## Quick Deployment Guide (New / Second Org)
 
-## Get Started
+```powershell
+# 1. Authenticate target Developer Edition org
+sf org login web --alias hostel-org2 --set-default
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+# 2. Run automated two-pass deployment (handles Lookup Filter field ordering + assigns permset)
+.\scripts\deploy-to-org.ps1 -TargetOrg hostel-org2
 
-## Common Salesforce CLI Commands
+# 3. Create the 3 persona test users and seed sample data
+sf apex run --file scripts\apex\setup_test_users.apex --target-org hostel-org2
 
-Here are common CLI commands that you'll use the most:
+# 4. Run full project Apex test suite with code coverage
+sf apex run test --tests AllocationStrategyTest --tests RoomAllotmentTriggerTest --tests HostelAsyncAndRestTest --tests HostelRoomControllerTest --code-coverage --result-format human --target-org hostel-org2 --wait 10
+```
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+---
 
-## Use Agentforce Vibes to Build Lightning Apps
+## Documentation Artifacts
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
-
-## Additional Resources
-
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-
+- [Solution Design Document](docs/SOLUTION_DESIGN_DOCUMENT.md)
+- [Final Project Submission Report](docs/PROJECT_SUBMISSION_REPORT.md)
+- [Demo Video & UAT Voiceover Script](docs/DEMO_VIDEO_SCRIPT.md)

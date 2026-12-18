@@ -10,8 +10,61 @@
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
     <label>Campus Hostel CRM</label>
     <navType>Standard</navType>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hostel_Request_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Hostel_Request__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hostel_Request_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Hostel_Request__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hostel_Request_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Hostel_Request__c</pageOrSobjectType>
+        <recordType>Hostel_Request__c.Seniority_Exception</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hostel_Request_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Hostel_Request__c</pageOrSobjectType>
+        <recordType>Hostel_Request__c.Seniority_Exception</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hostel_Request_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Hostel_Request__c</pageOrSobjectType>
+        <recordType>Hostel_Request__c.Standard_Request</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hostel_Request_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Hostel_Request__c</pageOrSobjectType>
+        <recordType>Hostel_Request__c.Standard_Request</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
     <tabs>standard-home</tabs>
     <tabs>Hostel_Request__c</tabs>
     <tabs>Hostel_Student__c</tabs>
@@ -22,4 +75,5 @@
     <tabs>standard-report</tabs>
     <tabs>standard-Dashboard</tabs>
     <uiType>Lightning</uiType>
+    <utilityBar>Campus_Hostel_CRM_UtilityBar</utilityBar>
 </CustomApplication>
