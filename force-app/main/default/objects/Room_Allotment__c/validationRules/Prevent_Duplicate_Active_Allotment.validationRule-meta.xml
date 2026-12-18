@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Duplicate_Active_Allotment</fullName>
+    <active>true</active>
+    <description>Blocks allocating a second Active bed to a student who already holds an Active allotment, unless Exception Override is checked.</description>
+    <errorConditionFormula>ISNEW() &amp;&amp; ISPICKVAL(Status__c, "Active") &amp;&amp; Student__r.Active_Allotments__c &gt;= 1 &amp;&amp; NOT(Exception_Override__c) &amp;&amp; NOT($Permission.Bypass_Hostel_Rules)</errorConditionFormula>
+    <errorDisplayField>Student__c</errorDisplayField>
+    <errorMessage>This student already has an Active room allotment. Vacate the existing allotment or enable Exception Override.</errorMessage>
+</ValidationRule>

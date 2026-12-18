@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <decisions>
+        <name>Is_Older_Than_30_Days</name>
+        <label>Is Older Than 30 Days?</label>
+        <locationX>182</locationX>
+        <locationY>252</locationY>
+        <defaultConnectorLabel>Within Window</defaultConnectorLabel>
+        <rules>
+            <name>Stale_Request</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Application_Date__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>ThirtyDaysAgo</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mark_Expired</targetReference>
+            </connector>
+            <label>Stale (&gt;30 Days)</label>
+        </rules>
+    </decisions>
+    <description>Daily Scheduled Flow expiring stale Submitted hostel requests older than 30 days.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ThirtyDaysAgo</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} - 30</expression>
+    </formulas>
+    <label>Expire Stale Hostel Requests Daily</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Mark_Expired</name>
+        <label>Mark Status Expired</label>
+        <locationX>50</locationX>
+        <locationY>360</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Expired</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Older_Than_30_Days</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Submitted</stringValue>
+            </value>
+        </filters>
+        <object>Hostel_Request__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-19</startDate>
+            <startTime>02:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

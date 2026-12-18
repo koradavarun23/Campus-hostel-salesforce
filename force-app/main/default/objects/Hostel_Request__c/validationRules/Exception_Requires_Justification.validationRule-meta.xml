@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exception_Requires_Justification</fullName>
+    <active>true</active>
+    <description>Requires Exception Category and at least 20 characters of justification for exception requests unless bypassed by permission.</description>
+    <errorConditionFormula>(Is_Exception_Request__c || RecordType.DeveloperName = "Seniority_Exception") &amp;&amp; (ISBLANK(TEXT(Exception_Category__c)) || LEN(TRIM(Exception_Justification__c)) &lt; 20) &amp;&amp; NOT($Permission.Bypass_Hostel_Rules)</errorConditionFormula>
+    <errorDisplayField>Exception_Justification__c</errorDisplayField>
+    <errorMessage>Exception requests require an Exception Category and at least 20 characters of documented justification.</errorMessage>
+</ValidationRule>

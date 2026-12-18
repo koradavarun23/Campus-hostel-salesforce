@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Checkout_After_Allotment</fullName>
+    <active>true</active>
+    <description>Ensures Expected Checkout Date is strictly after Allotment Date.</description>
+    <errorConditionFormula>NOT(ISBLANK(Expected_Checkout_Date__c)) &amp;&amp; Expected_Checkout_Date__c &lt;= Allotment_Date__c &amp;&amp; NOT($Permission.Bypass_Hostel_Rules)</errorConditionFormula>
+    <errorDisplayField>Expected_Checkout_Date__c</errorDisplayField>
+    <errorMessage>Expected Checkout Date must be later than the Allotment Date.</errorMessage>
+</ValidationRule>

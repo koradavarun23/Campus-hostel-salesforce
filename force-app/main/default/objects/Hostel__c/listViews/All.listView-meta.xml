@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Hostel_Code__c</columns>
+    <columns>Hostel_Type__c</columns>
+    <columns>Location__c</columns>
+    <columns>Total_Rooms__c</columns>
+    <columns>Total_Capacity__c</columns>
+    <columns>Total_Occupied_Beds__c</columns>
+    <columns>Occupancy_Percent__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>
