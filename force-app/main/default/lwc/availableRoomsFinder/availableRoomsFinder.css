@@ -1,0 +1,42 @@
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.state-container {
+    position: relative;
+    min-height: 110px;
+}
+
+.empty-state {
+    background-color: #f7f9fb;
+    border: 1px dashed #c9c9c9;
+    border-radius: 0.375rem;
+}
+
+.room-card {
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.room-card:hover {
+    border-color: #0176d3;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.room-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.recommended-pill {
+    display: inline-block;
+    background-color: #2e844a;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}

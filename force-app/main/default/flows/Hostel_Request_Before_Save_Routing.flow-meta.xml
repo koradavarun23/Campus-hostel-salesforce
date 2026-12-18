@@ -24,7 +24,7 @@
             <assignToReference>$Record.Application_Date__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Flow.CurrentDate</elementReference>
+                <elementReference>EffectiveApplicationDate</elementReference>
             </value>
         </assignmentItems>
     </assignments>
@@ -44,7 +44,7 @@
             <assignToReference>$Record.Application_Date__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Flow.CurrentDate</elementReference>
+                <elementReference>EffectiveApplicationDate</elementReference>
             </value>
         </assignmentItems>
     </assignments>
@@ -80,8 +80,13 @@
             <label>Exception Request</label>
         </rules>
     </decisions>
-    <description>Before-Save Record-Triggered Flow that stamps Application Date and routes submitted requests to Warden or Senior Admin Exception queues with zero extra DML.</description>
+    <description>Before-Save Record-Triggered Flow that stamps Application Date when blank and routes submitted requests to Warden or Senior Admin Exception queues with zero extra DML.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>EffectiveApplicationDate</name>
+        <dataType>Date</dataType>
+        <expression>BLANKVALUE({!$Record.Application_Date__c}, {!$Flow.CurrentDate})</expression>
+    </formulas>
     <label>Hostel Request Before-Save Routing</label>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>

@@ -4,6 +4,14 @@
         <application>Campus_Hostel_CRM</application>
         <visible>true</visible>
     </applicationVisibilities>
+    <classAccesses>
+        <apexClass>HostelAnalyticsService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>HostelRoomController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Grants Senior Administrator / Chief Warden full access to hostel records, exception fields, and approval overrides.</description>
     <fieldPermissions>
         <editable>true</editable>

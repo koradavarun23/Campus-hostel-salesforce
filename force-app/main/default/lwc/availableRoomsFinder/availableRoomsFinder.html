@@ -1,0 +1,97 @@
+<template>
+    <lightning-card title="Available Rooms Finder" icon-name="custom:custom24">
+        <div slot="actions" class="header-actions">
+            <template lwc:if={showStrategyBadge}>
+                <lightning-badge label={strategyLabel} class="slds-m-right_x-small"></lightning-badge>
+            </template>
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh available rooms"
+                title="Refresh"
+                onclick={handleRefresh}
+                disabled={isLoading}>
+            </lightning-button-icon>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-gutters slds-m-bottom_small slds-grid_vertical-align-end">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        name="roomTierFilter"
+                        label="Filter by Room Tier"
+                        value={selectedTier}
+                        options={tierOptions}
+                        onchange={handleTierChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <template lwc:if={isLoading}>
+                <div class="state-container">
+                    <lightning-spinner alternative-text="Loading available rooms..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Action Spinner -->
+            <template lwc:if={isAllotting}>
+                <lightning-spinner alternative-text="Allocating room..." size="small"></lightning-spinner>
+            </template>
+
+            <!-- Error State -->
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template lwc:if={isEmpty}>
+                <div class="empty-state slds-box slds-text-align_center slds-p-around_large">
+                    <lightning-icon icon-name="utility:search" size="medium" class="slds-m-bottom_x-small"></lightning-icon>
+                    <p class="slds-text-heading_small">No Operational Available Rooms Found</p>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                        Try switching the Room Tier filter or review Senior Admin Exception options if beds are full.
+                    </p>
+                </div>
+            </template>
+
+            <!-- Data State -->
+            <template lwc:if={hasRooms}>
+                <div class="rooms-list">
+                    <template for:each={rooms} for:item="room">
+                        <div key={room.roomId} class="room-card slds-box slds-m-bottom_x-small">
+                            <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                                    <div class="room-title-row">
+                                        <span class="slds-text-heading_small slds-m-right_x-small">{room.roomNumber}</span>
+                                        <span class="slds-badge slds-m-right_xx-small">{room.roomTier}</span>
+                                        <template lwc:if={room.isRecommended}>
+                                            <span class="recommended-pill">Recommended</span>
+                                        </template>
+                                    </div>
+                                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                        {room.hostelName} ({room.hostelType}) · Floor {room.floor} · {room.availableBeds} of {room.capacity} beds open
+                                    </p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-text-align_right">
+                                    <template lwc:if={room.canAllot}>
+                                        <lightning-button
+                                            variant="brand"
+                                            label="Allot Room"
+                                            data-room-id={room.roomId}
+                                            data-room-number={room.roomNumber}
+                                            onclick={handleAllot}
+                                            disabled={isAllotting}>
+                                        </lightning-button>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

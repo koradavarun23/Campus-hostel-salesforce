@@ -4,6 +4,14 @@
         <application>Campus_Hostel_CRM</application>
         <visible>true</visible>
     </applicationVisibilities>
+    <classAccesses>
+        <apexClass>HostelAnalyticsService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>HostelRoomController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Operational permissions for Hostel Wardens to review requests, read confidential guardian phone, and assign rooms (no delete).</description>
     <fieldPermissions>
         <editable>true</editable>
