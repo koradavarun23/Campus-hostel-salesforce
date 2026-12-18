@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Combines operational and reporting permissions for Hostel Wardens.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Warden Permission Set Group</label>
+    <permissionSets>Hostel_Warden_Analytics_PS</permissionSets>
+    <permissionSets>Hostel_Warden_Ops_PS</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

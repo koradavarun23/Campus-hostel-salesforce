@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Share_Submitted_Requests_With_Wardens</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Shares Submitted and Under Review hostel requests with all Wardens in the Hostel Wardens Group.</description>
+        <label>Share Submitted Requests With Wardens</label>
+        <sharedTo>
+            <group>Hostel_Wardens_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Status__c</field>
+            <operation>equals</operation>
+            <value>Submitted,Under Review</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>
